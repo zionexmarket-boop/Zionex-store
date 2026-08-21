@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIONEX MARKET | ATLASX</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+    }
+
+    header {
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #26304a;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .token {
+      color: #5ee7ff;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #101a35, #0b1020);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #aeb8d0;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 10px;
+      background: #5ee7ff;
+      color: #07101c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .products {
+      padding: 70px 8%;
+    }
+
+    .products h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 45px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #141c32;
+      border: 1px solid #26304a;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+    }
+
+    .price {
+      color: #5ee7ff;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #26304a;
+      color: #8994ad;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      ZIONEX <span class="token">MARKET</span>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to ZIONEX MARKET</h1>
+
+    <p>
+      Buy products and services using ATLASX on the XRP Ledger.
+    </p>
+
+    <a href="#products" class="button">
+      SHOP NOW
+    </a>
+  </section>
+
+  <section class="products" id="products">
+
+    <h2>Featured Products</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Product One</h3>
+
+        <p>
+          Your first product or service.
+        </p>
+
+        <div class="price">
+          10 ATLASX
+        </div>
+
+        <a href="#" class="button">
+          BUY WITH XAMAN
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Product Two</h3>
+
+        <p>
+          Your second product or service.
+        </p>
+
+        <div class="price">
+          25 ATLASX
+        </div>
+
+        <a href="#" class="button">
+          BUY WITH XAMAN
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Product Three</h3>
+
+        <p>
+          Your third product or service.
+        </p>
+
+        <div class="price">
+          50 ATLASX
+        </div>
+
+        <a href="#" class="button">
+          BUY WITH XAMAN
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer id="about">
+    <p>ZIONEX MARKET</p>
+    <p>Payments powered by ATLASX on the XRP Ledger.</p>
+  </footer>
+
+</body>
+</html>
