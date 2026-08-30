@@ -1,205 +1,882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZIONEX MARKET | ATLASX</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<title>ZIONEX MARKET | Powered by ATLASX</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    header {
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #26304a;
-    }
+:root {
+  --bg: #050914;
+  --card: #0c1426;
+  --card2: #101b31;
+  --blue: #18bfff;
+  --blue2: #386cff;
+  --text: #ffffff;
+  --muted: #9ba9c5;
+  --border: rgba(40, 170, 255, 0.25);
+}
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-    }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(20,120,255,.15), transparent 30%),
+    radial-gradient(circle at 20% 40%, rgba(0,220,255,.08), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
 
-    .token {
-      color: #5ee7ff;
-    }
+/* HEADER */
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 25px;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,9,20,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
 
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(135deg, #101a35, #0b1020);
-    }
+.nav {
+  max-width: 1450px;
+  margin: auto;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
 
-    .hero h1 {
-      font-size: 56px;
-      margin-bottom: 20px;
-    }
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
 
-    .hero p {
-      font-size: 20px;
-      color: #aeb8d0;
-      margin-bottom: 35px;
-    }
+.logo span {
+  color: var(--blue);
+}
 
-    .button {
-      display: inline-block;
-      padding: 15px 30px;
-      border-radius: 10px;
-      background: #5ee7ff;
-      color: #07101c;
-      font-weight: bold;
-      text-decoration: none;
-    }
+.powered {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
 
-    .products {
-      padding: 70px 8%;
-    }
+nav {
+  display: flex;
+  gap: 28px;
+}
 
-    .products h2 {
-      text-align: center;
-      font-size: 36px;
-      margin-bottom: 45px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px;
-    }
+nav a:hover {
+  color: var(--blue);
+}
 
-    .card {
-      background: #141c32;
-      border: 1px solid #26304a;
-      border-radius: 15px;
-      padding: 30px;
-      text-align: center;
-    }
+.cart {
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 10px;
+}
 
-    .card h3 {
-      margin-bottom: 15px;
-    }
+/* HERO */
 
-    .price {
-      color: #5ee7ff;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 20px 0;
-    }
+.hero {
+  max-width: 1450px;
+  margin: auto;
+  padding: 70px 30px 35px;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      border-top: 1px solid #26304a;
-      color: #8994ad;
-    }
-  </style>
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+.xrpl {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: #bceeff;
+  font-size: 13px;
+}
+
+/* VISITOR CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.stat {
+  background: linear-gradient(145deg, #0d1a32, #08101f);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.stat-title {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-size: 38px;
+  font-weight: 900;
+  color: white;
+}
+
+.stat-small {
+  color: #54e6a0;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* CONTROLS */
+
+.controls {
+  max-width: 1450px;
+  margin: 15px auto 30px;
+  padding: 0 30px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 11px 17px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+  background: linear-gradient(90deg, var(--blue2), var(--blue));
+  border-color: transparent;
+}
+
+.search {
+  background: #081224;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 18px;
+  min-width: 260px;
+  border-radius: 10px;
+  outline: none;
+}
+
+/* PRODUCTS */
+
+.products {
+  max-width: 1450px;
+  margin: auto;
+  padding: 10px 30px 70px;
+}
+
+.products h2 {
+  font-size: 38px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: linear-gradient(145deg, var(--card2), var(--card));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: rgba(40,190,255,.65);
+  box-shadow: 0 20px 50px rgba(0,130,255,.12);
+}
+
+.product-image {
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(20,180,255,.25), transparent 55%),
+    linear-gradient(135deg, #101e3b, #060b16);
+}
+
+.product-image::after {
+  content: "ATLASX";
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  color: rgba(255,255,255,.15);
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.product-icon {
+  font-size: 85px;
+  filter: drop-shadow(0 0 20px rgba(30,190,255,.35));
+}
+
+.product-content {
+  padding: 22px;
+}
+
+.product h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 43px;
+}
+
+.price {
+  margin: 18px 0;
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2855ff, #09b9ff);
+  color: white;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.button:hover {
+  filter: brightness(1.15);
+}
+
+.learn {
+  background: linear-gradient(90deg, #8a5cff, #c45cff);
+}
+
+/* FEATURES */
+
+.features {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 35px 30px;
+  background: rgba(5,12,25,.65);
+}
+
+.features-grid {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 25px;
+}
+
+.feature {
+  text-align: center;
+}
+
+.feature-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.feature strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  max-width: 1450px;
+  margin: auto;
+  padding: 45px 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer strong {
+  color: white;
+}
+
+.disclaimer {
+  max-width: 800px;
+  margin: 20px auto 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media(max-width: 950px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  nav {
+    display: none;
+  }
+}
+
+@media(max-width: 600px) {
+  .nav {
+    padding: 15px;
+  }
+
+  .hero,
+  .controls,
+  .products {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">
-      ZIONEX <span class="token">MARKET</span>
+<header>
+  <div class="nav">
+
+    <div>
+      <div class="logo">
+        ZIONEX <span>MARKET</span>
+      </div>
+      <div class="powered">
+        POWERED BY ATLASX
+      </div>
     </div>
 
     <nav>
-      <a href="#">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
+      <a href="#">HOME</a>
+      <a href="#products">PRODUCTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
     </nav>
-  </header>
 
-  <section class="hero">
-    <h1>Welcome to ZIONEX MARKET</h1>
+    <div class="cart">
+      🛒 <span id="cartCount">0</span>
+    </div>
 
-    <p>
-      Buy products and services using ATLASX on the XRP Ledger.
-    </p>
+  </div>
+</header>
 
-    <a href="#products" class="button">
-      SHOP NOW
-    </a>
-  </section>
 
-  <section class="products" id="products">
+<section class="hero">
 
-    <h2>Featured Products</h2>
+  <div class="hero-grid">
 
-    <div class="grid">
+    <div>
+      <h1>
+        SHOP WITH <span>ATLASX</span>
+      </h1>
 
-      <div class="card">
-        <h3>Product One</h3>
+      <p>
+        Discover products and digital services from
+        ZIONEX MARKET. Payments will be powered by
+        ATLASX on the XRP Ledger through Xaman.
+      </p>
 
-        <p>
-          Your first product or service.
-        </p>
+      <div class="xrpl">
+        ◉ POWERED BY THE XRP LEDGER
+      </div>
+    </div>
 
-        <div class="price">
-          10 ATLASX
+
+    <div class="stats">
+
+      <div class="stat">
+        <div class="stat-title">
+          👥 VISITOR COUNTER
         </div>
 
-        <a href="#" class="button">
-          BUY WITH XAMAN
-        </a>
+        <div class="stat-number">
+          —
+        </div>
+
+        <div class="stat-small">
+          ● Real counter will be connected
+        </div>
       </div>
 
-      <div class="card">
-        <h3>Product Two</h3>
-
-        <p>
-          Your second product or service.
-        </p>
-
-        <div class="price">
-          25 ATLASX
+      <div class="stat">
+        <div class="stat-title">
+          👁 WEBSITE STATUS
         </div>
 
-        <a href="#" class="button">
-          BUY WITH XAMAN
-        </a>
-      </div>
-
-      <div class="card">
-        <h3>Product Three</h3>
-
-        <p>
-          Your third product or service.
-        </p>
-
-        <div class="price">
-          50 ATLASX
+        <div class="stat-number">
+          LIVE
         </div>
 
-        <a href="#" class="button">
-          BUY WITH XAMAN
-        </a>
+        <div class="stat-small">
+          ● ZIONEX MARKET ONLINE
+        </div>
       </div>
 
     </div>
 
-  </section>
+  </div>
 
-  <footer id="about">
-    <p>ZIONEX MARKET</p>
-    <p>Payments powered by ATLASX on the XRP Ledger.</p>
-  </footer>
+</section>
+
+
+<div class="controls">
+
+  <div class="categories">
+
+    <button class="filter active" onclick="filterProducts('all', this)">
+      ALL ITEMS
+    </button>
+
+    <button class="filter" onclick="filterProducts('electronics', this)">
+      💻 ELECTRONICS
+    </button>
+
+    <button class="filter" onclick="filterProducts('software', this)">
+      🛠 SOFTWARE
+    </button>
+
+    <button class="filter" onclick="filterProducts('services', this)">
+      SERVICES
+    </button>
+
+    <button class="filter" onclick="filterProducts('cash', this)">
+      💰 LOAD & CASH
+    </button>
+
+    <button class="filter" onclick="filterProducts('lock', this)">
+      🔒 LOCK-IN
+    </button>
+
+  </div>
+
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Search products..."
+    onkeyup="searchProducts()"
+  >
+
+</div>
+
+
+<section class="products" id="products">
+
+  <h2>Featured Products</h2>
+
+  <div class="grid" id="productGrid">
+
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product" data-category="electronics">
+
+      <div class="product-image">
+        <div class="product-icon">🖥️</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>Desktop Computer Complete Set</h3>
+
+        <p class="description">
+          Complete desktop computer setup for home,
+          business, school, or office use.
+        </p>
+
+        <div class="price">
+          90,000 ATLASX
+        </div>
+
+        <button class="button" onclick="addToCart('Desktop Computer', 90000)">
+          BUY WITH XAMAN
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product" data-category="electronics">
+
+      <div class="product-image">
+        <div class="product-icon">💻</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>Laptop with Complete Accessories</h3>
+
+        <p class="description">
+          Laptop package including essential accessories
+          for work, school, and everyday use.
+        </p>
+
+        <div class="price">
+          110,000 ATLASX
+        </div>
+
+        <button class="button" onclick="addToCart('Laptop Package', 110000)">
+          BUY WITH XAMAN
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product" data-category="software">
+
+      <div class="product-image">
+        <div class="product-icon">🛠️</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>Software Troubleshooting Online</h3>
+
+        <p class="description">
+          Online help for activating, installing,
+          repairing, and troubleshooting software.
+        </p>
+
+        <div class="price">
+          20,000 ATLASX
+        </div>
+
+        <button class="button" onclick="addToCart('Software Troubleshooting', 20000)">
+          BUY WITH XAMAN
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product" data-category="cash">
+
+      <div class="product-image">
+        <div class="product-icon">📱</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>150 Regular Load</h3>
+
+        <p class="description">
+          Regular mobile load for Globe, Smart,
+          and DITO.
+        </p>
+
+        <div class="price">
+          5,000 ATLASX
+        </div>
+
+        <button class="button" onclick="addToCart('150 Regular Load', 5000)">
+          BUY WITH XAMAN
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product" data-category="cash">
+
+      <div class="product-image">
+        <div class="product-icon">💰</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>GCash Cash Out</h3>
+
+        <p class="description">
+          Cash out service for 100 Philippine pesos.
+        </p>
+
+        <div class="price">
+          3,800 ATLASX
+        </div>
+
+        <button class="button" onclick="addToCart('GCash Cash Out', 3800)">
+          BUY WITH XAMAN
+        </button>
+
+      </div>
+    </div>
+
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product" data-category="lock">
+
+      <div class="product-image">
+        <div class="product-icon">🔒</div>
+      </div>
+
+      <div class="product-content">
+
+        <h3>3-Year Lock-In Program</h3>
+
+        <p class="description">
+          500,000 ATLASX lock-in for 3 years.
+          Advertised 10% APY and special gift upon completion.
+        </p>
+
+        <div class="price">
+          500,000 ATLASX
+        </div>
+
+        <button class="button learn" onclick="showLockInfo()">
+          LEARN MORE
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="features" id="about">
+
+  <div class="features-grid">
+
+    <div class="feature">
+      <div class="feature-icon">🔐</div>
+      <strong>SECURE PAYMENT</strong>
+      <p>Designed for XRPL payments.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <strong>FAST SERVICE</strong>
+      <p>Fast and convenient digital transactions.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🎧</div>
+      <strong>SUPPORT</strong>
+      <p>We're here to help our customers.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🌐</div>
+      <strong>ATLASX</strong>
+      <p>Powered by the XRP Ledger ecosystem.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer id="contact">
+
+  <strong>ZIONEX MARKET</strong>
+
+  <p>
+    Powered by ATLASX • XRP Ledger
+  </p>
+
+  <p class="disclaimer">
+    ATLASX payments and services are subject to the terms and
+    conditions of ZIONEX MARKET. The 3-year lock-in program
+    and advertised APY should not be activated or offered for
+    payment until applicable legal and regulatory requirements
+    have been reviewed.
+  </p>
+
+</footer>
+
+
+<script>
+
+let cartCount = 0;
+
+function addToCart(product, price) {
+
+  cartCount++;
+
+  document.getElementById("cartCount").innerText = cartCount;
+
+  alert(
+    product +
+    " added to your cart.\n\nPrice: " +
+    price.toLocaleString() +
+    " ATLASX\n\nXaman payment will be connected in the next step."
+  );
+}
+
+
+function filterProducts(category, button) {
+
+  const products = document.querySelectorAll(".product");
+
+  document.querySelectorAll(".filter").forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  products.forEach(function(product) {
+
+    if(category === "all" ||
+       product.dataset.category === category) {
+
+      product.style.display = "block";
+
+    } else {
+
+      product.style.display = "none";
+
+    }
+
+  });
+}
+
+
+function searchProducts() {
+
+  const search =
+    document.getElementById("search")
+    .value
+    .toLowerCase();
+
+  document.querySelectorAll(".product").forEach(function(product) {
+
+    const text = product.innerText.toLowerCase();
+
+    if(text.includes(search)) {
+
+      product.style.display = "block";
+
+    } else {
+
+      product.style.display = "none";
+
+    }
+
+  });
+}
+
+
+function showLockInfo() {
+
+  alert(
+    "3-YEAR LOCK-IN PROGRAM\n\n" +
+    "Amount: 500,000 ATLASX\n" +
+    "Term: 3 years\n" +
+    "Advertised APY: 10%\n" +
+    "Special gift: Upon completion\n\n" +
+    "This program requires legal and regulatory review before payments are enabled."
+  );
+
+}
+
+</script>
 
 </body>
 </html>
