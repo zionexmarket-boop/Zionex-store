@@ -36,8 +36,8 @@ footer{border-top:1px solid #17314d;margin-top:0;background:#040c1a}.footer-inne
 <section class="hero" id="home"><div class="hero-inner">
   <div><h1>SHOP WITH <span>ATLASX</span></h1><div class="tagline">Secure. Fast. Decentralized.</div><div class="ledger"><b>ⓧ</b> POWERED BY THE XRP LEDGER</div></div>
   <div class="stats">
-    <div class="stat"><div class="stat-label"><b>♟</b> VISITORS TODAY</div><div class="stat-number" id="todayCount">1</div><div class="stat-note"><span class="green">●</span> Visits from this browser today</div></div>
-    <div class="stat"><div class="stat-label"><b>◉</b> TOTAL VISITORS</div><div class="stat-number" id="totalCount">1</div><div class="stat-note">This browser only · stored locally</div></div>
+    <div class="stat"><div class="stat-label"><b>♟</b> VISITORS TODAY</div><div class="stat-number" id="todayCount">1</div><div class="stat-note"><span class="green">●</span> Shared visits today</div></div>
+    <div class="stat"><div class="stat-label"><b>◉</b> TOTAL VISITORS</div><div class="stat-number" id="totalCount">1</div><div class="stat-note">Shared across all devices</div></div>
   </div>
 </div></section>
 <div class="controls">
@@ -151,15 +151,25 @@ function searchItems(){
  const q=$('search').value.toLowerCase();
  document.querySelectorAll('.product-card').forEach(card=>card.style.display=card.dataset.search.includes(q)?'':'none');
 }
-function updateVisits(){
- const now=new Date(), today=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
- const totalKey='zionex_market_total_local', dayKey='zionex_market_day_local', countKey='zionex_market_today_local';
- let total=Number(localStorage.getItem(totalKey)||0)+1; localStorage.setItem(totalKey,total);
- let day=localStorage.getItem(dayKey), todayCount=Number(localStorage.getItem(countKey)||0);
- if(day!==today){day=today;todayCount=0;localStorage.setItem(dayKey,day);}
- todayCount++;localStorage.setItem(countKey,todayCount);
- $('todayCount').textContent=todayCount.toLocaleString();
- $('totalCount').textContent=total.toLocaleString();
+async function updateVisits(){
+  // The Vercel API updates the shared Upstash Redis database.
+  $('todayCount').textContent = '…';
+  $('totalCount').textContent = '…';
+  try {
+    const response = await fetch('/api/visitors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: window.location.pathname })
+    });
+    if (!response.ok) throw new Error('Visitor counter request failed');
+    const counts = await response.json();
+    $('todayCount').textContent = Number(counts.today).toLocaleString();
+    $('totalCount').textContent = Number(counts.total).toLocaleString();
+  } catch (error) {
+    $('todayCount').textContent = '—';
+    $('totalCount').textContent = '—';
+    console.error('Could not load shared visitor counter:', error);
+  }
 }
 updateVisits();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout();});
